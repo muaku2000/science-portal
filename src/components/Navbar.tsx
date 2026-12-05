@@ -7,6 +7,10 @@ import { Lock } from "lucide-react";
 export function Navbar() {
   const pathname = usePathname();
 
+  if (pathname === "/admin/login" || pathname === "/login") {
+    return null;
+  }
+
   return (
     <header className="site-header">
       <div className="container header-inner">

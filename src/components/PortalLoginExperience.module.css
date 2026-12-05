@@ -1,0 +1,678 @@
+.stageRoot {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: #ded2f4;
+  color: #1f1833;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Stage 1: Initial welcome.mp4 View */
+.welcomeCanvas {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.welcomeTopNav {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  z-index: 10;
+}
+
+.subtleBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #3a275e;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.42);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.subtleBackLink:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.welcomeFrameWrap {
+  position: relative;
+  width: min(96vw, 920px);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcomeVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  /* Feather outer 10px so any GPU color-profile delta on #ded2f4 is invisible */
+  -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0px,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0px,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+.welcomeBrandPatch {
+  position: absolute;
+  left: 13.4%;
+  top: 19.2%;
+  background-color: #ffffff;
+  padding: 0.18rem 0.6rem;
+  font-size: clamp(0.68rem, 1.15vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #583e85;
+  pointer-events: none;
+  line-height: 1.2;
+}
+
+.enterPromptWrap {
+  margin-top: -1.5rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.enterPromptBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #342256;
+  background-color: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(88, 62, 133, 0.18);
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px -8px rgba(52, 34, 86, 0.18);
+  transition: background-color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.enterPromptBtn:hover {
+  background-color: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(52, 34, 86, 0.24);
+}
+
+/* Stage 2: Full-Viewport warp.mp4 Portal Transition */
+.warpOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: #03020b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.warpVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.warpPortalBloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #efe8fb 42%,
+    #ded2f4 100%
+  );
+  opacity: 0;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.warpPortalBloomActive {
+  opacity: 1;
+}
+
+.skipWarpBtn {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 5;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: rgba(15, 12, 28, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 0.42rem 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.15s ease;
+}
+
+.skipWarpBtn:hover {
+  background-color: rgba(30, 24, 52, 0.88);
+}
+
+/* Stage 3: Login Window (Matching welcome.mp4 Theme) */
+.windowBezel {
+  width: 100%;
+  max-width: 940px;
+  padding: 6px;
+  border-radius: 22px;
+  background-color: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 28px 72px -24px rgba(54, 36, 92, 0.22),
+    0 4px 18px rgba(54, 36, 92, 0.06);
+  animation: windowArrive 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes windowArrive {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.windowSurface {
+  background-color: #ffffff;
+  border-radius: 17px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.windowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.75rem;
+  border-bottom: 1px solid rgba(88, 62, 133, 0.1);
+  flex-wrap: wrap;
+}
+
+.windowBrandGroup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.windowBrandPrimary {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #583e85;
+  letter-spacing: -0.01em;
+}
+
+.windowBrandDivider {
+  color: rgba(88, 62, 133, 0.32);
+}
+
+.windowBrandSecondary {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #3d3552;
+}
+
+.windowHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.headerGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #493b68;
+  background-color: #f7f4fc;
+  border: 1px solid rgba(88, 62, 133, 0.15);
+  border-radius: 6px;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.headerGhostBtn:hover {
+  background-color: #efe9fa;
+  color: #261b3d;
+}
+
+.windowBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 470px;
+}
+
+/* Left Column: Living welcome.mp4 Iridescent Pastel Aura */
+.auraPane {
+  position: relative;
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-right: 1px solid rgba(88, 62, 133, 0.09);
+  background-color: #ffffff;
+}
+
+.auraOrbCluster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.auraLobeAmber {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  left: 10%;
+  top: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 228, 148, 0.82) 0%, rgba(246, 228, 148, 0) 72%);
+  filter: blur(22px);
+  animation: auraFloatOne 8s ease-in-out infinite alternate;
+}
+
+.auraLobeViolet {
+  position: absolute;
+  width: 255px;
+  height: 255px;
+  left: 16%;
+  top: 32%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(178, 122, 211, 0.68) 0%, rgba(178, 122, 211, 0) 72%);
+  filter: blur(26px);
+  animation: auraFloatTwo 9.5s ease-in-out infinite alternate;
+}
+
+.auraLobeSky {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  left: 38%;
+  top: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 218, 246, 0.82) 0%, rgba(190, 218, 246, 0) 72%);
+  filter: blur(24px);
+  animation: auraFloatThree 8.8s ease-in-out infinite alternate;
+}
+
+@keyframes auraFloatOne {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(16px, 12px) scale(1.08);
+  }
+}
+
+@keyframes auraFloatTwo {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-12px, -14px) scale(1.07);
+  }
+}
+
+@keyframes auraFloatThree {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-14px, 14px) scale(1.06);
+  }
+}
+
+.auraContentTop {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.5rem;
+}
+
+.auraEyebrow {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f377b;
+  margin-bottom: 0.85rem;
+}
+
+.auraHeading {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.85rem, 2.7vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #1c152e;
+  margin: 0 0 1rem;
+}
+
+.auraLead {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3d3554;
+  max-width: 36ch;
+}
+
+.auraFooterMeta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(88, 62, 133, 0.12);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: #473d61;
+}
+
+/* Right Column: Sign-In Form */
+.formPane {
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.formHeading {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #1c152e;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.015em;
+}
+
+.formSubheading {
+  font-size: 0.9rem;
+  color: #4a4260;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+.errorBanner {
+  padding: 0.75rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  margin-bottom: 1.25rem;
+  background-color: #fdf2f3;
+  color: #8c1d28;
+  border: 1px solid #f2c6cb;
+}
+
+.fieldGroup {
+  margin-bottom: 1.15rem;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #241c38;
+  margin-bottom: 0.38rem;
+}
+
+.passwordInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.textInput {
+  width: 100%;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.94rem;
+  color: #1c152e;
+  background-color: #faf8fe;
+  border: 1px solid #cfc4e6;
+  border-radius: 8px;
+  padding: 0.68rem 0.88rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.passwordField {
+  padding-right: 4.2rem;
+}
+
+.textInput::placeholder {
+  color: #6b6282;
+}
+
+.textInput:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #583e85;
+  box-shadow: 0 0 0 3px rgba(88, 62, 133, 0.16);
+}
+
+.togglePwBtn {
+  position: absolute;
+  right: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #4b3872;
+  background: transparent;
+  border: none;
+  padding: 0.32rem 0.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.togglePwBtn:hover {
+  background-color: #efe9fa;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #4f377b;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.76rem 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(79, 55, 123, 0.45);
+  transition: background-color 0.16s ease, transform 0.12s ease,
+    box-shadow 0.16s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: #3f2b65;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(63, 43, 101, 0.52);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.demoHelperBox {
+  margin-top: 1.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background-color: #f7f4fc;
+  border: 1px solid rgba(88, 62, 133, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.demoHelperText {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #463e5c;
+}
+
+.demoCode {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: #2e2249;
+}
+
+.demoFillBtn {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4b3576;
+  background-color: #ffffff;
+  border: 1px solid rgba(88, 62, 133, 0.24);
+  border-radius: 6px;
+  padding: 0.36rem 0.68rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.demoFillBtn:hover {
+  background-color: #efe9fa;
+  border-color: #583e85;
+}
+
+/* Focus-visible accessibility */
+.subtleBackLink:focus-visible,
+.enterPromptBtn:focus-visible,
+.skipWarpBtn:focus-visible,
+.headerGhostBtn:focus-visible,
+.togglePwBtn:focus-visible,
+.submitBtn:focus-visible,
+.demoFillBtn:focus-visible {
+  outline: 2px solid #3f2b65;
+  outline-offset: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 840px) {
+  .windowBody {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auraPane {
+    padding: 2rem 1.65rem 1.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(88, 62, 133, 0.1);
+  }
+
+  .formPane {
+    padding: 2rem 1.65rem 2.25rem;
+  }
+
+  .enterPromptWrap {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .stageRoot {
+    padding: 0.75rem;
+  }
+
+  .windowHeader {
+    padding: 0.95rem 1.2rem;
+  }
+
+  .auraPane,
+  .formPane {
+    padding: 1.5rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auraLobeAmber,
+  .auraLobeViolet,
+  .auraLobeSky,
+  .windowBezel {
+    animation: none;
+  }
+}
