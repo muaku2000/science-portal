@@ -1,6 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname === "/admin/login" || pathname === "/login") {
+    return null;
+  }
+
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
@@ -13,7 +22,7 @@ export function Footer() {
         <div style={{ display: "flex", gap: "1.25rem" }}>
           <Link href="/reports">Reports Archive</Link>
           <Link href="/order">Commission &amp; Pay</Link>
-          <Link href="/admin">Admin Login</Link>
+          <Link href="/login">Portal Sign In</Link>
         </div>
       </div>
     </footer>
