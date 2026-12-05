@@ -1,8 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FileText, CreditCard } from "lucide-react";
 import { listReports, SERVICE_OFFERINGS } from "@/lib/store";
-
-export const dynamic = "force-dynamic";
 
 function formatUsd(cents: number) {
   return new Intl.NumberFormat("en-US", {
@@ -66,9 +65,13 @@ export default async function HomePage() {
           </div>
 
           <figure className="hero-figure-frame" style={{ margin: 0 }}>
-            <img
+            <Image
               src="/images/scientific-editorial.jpg"
               alt="Spectroscopic contour curves and botanical analytical illustration"
+              width={1376}
+              height={768}
+              preload
+              sizes="(max-width: 960px) 100vw, 520px"
             />
             <figcaption className="figure-caption">
               <span>FIG. 01 — UV-VIS &amp; ATR-FTIR SPECTRAL ARCHIVE</span>

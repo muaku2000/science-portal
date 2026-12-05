@@ -6,7 +6,7 @@
 
   --ink-primary: hsl(214, 24%, 11%);
   --ink-secondary: hsl(214, 12%, 34%);
-  --ink-tertiary: hsl(214, 9%, 52%);
+  --ink-tertiary: hsl(214, 13%, 38%);
 
   --border-subtle: hsl(38, 16%, 87%);
   --border-strong: hsl(38, 14%, 76%);
@@ -705,6 +705,14 @@ p {
   outline: none;
   border-color: var(--accent-primary);
   background: var(--bg-surface);
+  box-shadow: 0 0 0 3px var(--bg-accent-soft);
+}
+
+a:focus-visible,
+button:focus-visible,
+.service-option:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 .form-textarea {

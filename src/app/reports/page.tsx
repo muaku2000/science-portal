@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { listReports } from "@/lib/store";
 import { ReportsArchive } from "@/components/ReportsArchive";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Scientific Reports Archive — Vance Research Lab",
   description:
