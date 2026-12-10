@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, FileText, CreditCard } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { listReports, SERVICE_OFFERINGS } from "@/lib/store";
+import { BinaryHandCanvas } from "@/components/BinaryHandCanvas";
 
 export const dynamic = "force-dynamic";
 
@@ -18,63 +19,67 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero-section">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">Open-Access Scientific Publication</span>
-            <h1 className="hero-title">
-              Reproducible research reports, freely open to everyone.
-            </h1>
-            <p className="hero-lead">
-              Explore peer-ready analytical chemistry, environmental sensing,
-              and computational physics reports with full quantitative tables—or
-              commission custom laboratory analysis directly online.
-            </p>
+        <div className="container">
+          <div className="hero-grid">
+            <div>
+              <div className="hero-top-rule" aria-hidden="true" />
+              <span className="eyebrow">Open-Access Scientific Publication</span>
+              <h1 className="hero-title">
+                MORE THAN
+                <br />
+                DATA<span className="cursor-blink">_</span>
+              </h1>
+              <p className="hero-lead">
+                OPEN REPORTS. REPRODUCIBLE SCIENCE.
+                <br />
+                A LABORATORY IN PROGRESS.
+              </p>
 
-            <div className="hero-actions">
-              <Link
-                href="/reports"
-                id="hero-read-reports"
-                className="btn btn-primary"
-              >
-                <FileText size={16} />
-                <span>Read Scientific Reports</span>
-              </Link>
-              <Link
-                href="/order"
-                id="hero-place-order"
-                className="btn btn-secondary"
-              >
-                <CreditCard size={16} />
-                <span>Order &amp; Make Payment</span>
-              </Link>
+              <div className="hero-actions">
+                <Link
+                  href="/reports"
+                  id="hero-read-reports"
+                  className="btn btn-primary"
+                >
+                  <span>Explore Reports</span>
+                  <ArrowDown size={15} />
+                </Link>
+                <Link
+                  href="/order"
+                  id="hero-place-order"
+                  className="btn btn-secondary"
+                >
+                  <span>Order &amp; Pay</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+
+              <div className="hero-meta-bar">
+                <div>
+                  <span className="hero-stat-value">{reports.length}</span>
+                  <span className="hero-stat-label">Open Reports</span>
+                </div>
+                <div>
+                  <span className="hero-stat-value">100%</span>
+                  <span className="hero-stat-label">Public Access</span>
+                </div>
+                <div>
+                  <span className="hero-stat-value">STRIPE</span>
+                  <span className="hero-stat-label">Direct Checkout</span>
+                </div>
+              </div>
             </div>
 
-            <div className="hero-meta-bar">
-              <div>
-                <span className="hero-stat-value">{reports.length}</span>
-                <span className="hero-stat-label">Open Reports Published</span>
-              </div>
-              <div>
-                <span className="hero-stat-value">100%</span>
-                <span className="hero-stat-label">Free Public Access</span>
-              </div>
-              <div>
-                <span className="hero-stat-value">Stripe</span>
-                <span className="hero-stat-label">Secure Online Checkout</span>
-              </div>
-            </div>
+            <BinaryHandCanvas />
           </div>
 
-          <figure className="hero-figure-frame" style={{ margin: 0 }}>
-            <img
-              src="/images/scientific-editorial.jpg"
-              alt="Spectroscopic contour curves and botanical analytical illustration"
-            />
-            <figcaption className="figure-caption">
-              <span>FIG. 01 — UV-VIS &amp; ATR-FTIR SPECTRAL ARCHIVE</span>
-              <span>CC-BY 4.0</span>
-            </figcaption>
-          </figure>
+          <div className="hero-bottom-strip">
+            <span className="hero-bottom-left">
+              <span className="brand-dot" aria-hidden="true" />
+              <span>ALWAYS DISCOVERING</span>
+            </span>
+            <span>SCROLL TO DISCOVER</span>
+          </div>
         </div>
       </section>
 
@@ -95,7 +100,7 @@ export default async function HomePage() {
               className="btn btn-secondary btn-sm"
             >
               <span>Browse Full Archive</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={14} />
             </Link>
           </div>
 
@@ -180,7 +185,7 @@ export default async function HomePage() {
                   style={{ width: "100%" }}
                 >
                   <span>Order &amp; Pay {formatUsd(service.priceCents)}</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={14} />
                 </Link>
               </div>
             ))}

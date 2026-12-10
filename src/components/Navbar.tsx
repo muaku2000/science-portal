@@ -11,6 +11,7 @@ export function Navbar() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand-link" id="nav-brand-link">
+          <span className="brand-dot" aria-hidden="true" />
           <span className="brand-name">Vance Research Lab</span>
           <span className="brand-tag">Open Reports</span>
         </Link>
@@ -30,7 +31,7 @@ export function Navbar() {
               pathname.startsWith("/reports") ? "active" : ""
             }`}
           >
-            Scientific Reports
+            Reports
           </Link>
           <Link
             href="/order"
@@ -42,8 +43,8 @@ export function Navbar() {
             Order &amp; Pay
           </Link>
           <Link href="/admin" id="nav-admin" className="nav-admin-link">
-            <Lock size={14} />
-            <span>Admin Orders</span>
+            <Lock size={13} />
+            <span>Admin</span>
           </Link>
         </nav>
       </div>
