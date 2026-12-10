@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getReportBySlug } from "@/lib/store";
+import { getReportBySlug, listReports } from "@/lib/store";
 import { ReportActions } from "@/components/ReportActions";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const reports = await listReports();
+  return reports.map((report) => ({ slug: report.slug }));
+}
 
 export async function generateMetadata({
   params,

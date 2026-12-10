@@ -50,6 +50,7 @@ export function ReportsArchive({ reports }: { reports: ScientificReport[] }) {
         <div style={{ position: "relative", minWidth: "260px" }}>
           <Search
             size={15}
+            aria-hidden="true"
             style={{
               position: "absolute",
               left: "0.8rem",
@@ -61,6 +62,7 @@ export function ReportsArchive({ reports }: { reports: ScientificReport[] }) {
           <input
             id="reports-search-input"
             type="search"
+            aria-label="Search scientific reports by title, DOI, or author"
             className="form-input"
             style={{ paddingLeft: "2.25rem" }}
             placeholder="Search title, DOI, or author..."

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { addReport, listReports } from "@/lib/store";
@@ -73,6 +74,9 @@ export async function POST(request: Request) {
     };
 
     const created = await addReport(report);
+    revalidatePath("/");
+    revalidatePath("/reports");
+    revalidatePath(`/reports/${created.slug}`);
     return NextResponse.json({ report: created }, { status: 201 });
   } catch {
     return NextResponse.json(
